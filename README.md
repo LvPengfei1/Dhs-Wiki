@@ -2,6 +2,8 @@
 
 这是一份面向中文读者的 DeepSeek Harness 业务 Wiki。它按 Agent 生命周期、系统提示词、平台能力、设计原则和边界组织已阅读的源码与测试证据，帮助读者理解产品机制，而不是替代官方项目文档或发布说明。
 
+DeepSeek Harness 是学习 Agent 工程实践的优秀开源材料。本 Wiki 将会话、提示词、工具、权限、持久化和子 Agent 等机制串联起来，适合与源码配合阅读，理解可组合 Agent 系统如何工作。
+
 ## 推荐使用 Obsidian 打开
 
 建议将克隆后的仓库根目录直接作为 Obsidian Vault 打开，以获得目录浏览、反向链接、图谱和本地检索等体验。
@@ -11,6 +13,8 @@
 3. 选择本仓库根目录，并从 [index.md](index.md) 开始阅读。
 
 仓库保留可共享的 `.obsidian/` 配置；每位读者自己的窗口、标签页和面板布局位于 `.obsidian/workspace.json`，已由 `.gitignore` 排除，不会影响其他读者。
+
+本 Wiki 中记录的源文件相对路径以解压后的 `deepseek-harness-master` 根目录为基准。若需要结合源码阅读，建议将本仓库克隆或解压至 `deepseek-harness-master/wiki/`；这样 Wiki 与 `package.json`、`packages/`、`docs/` 位于同一源工作区，便于按页面中的源文件路径回查证据。
 
 不使用 Obsidian 时，也可以直接通过 GitHub 或任意 Markdown 阅读器浏览页面。
 
@@ -30,17 +34,6 @@
 - 页面结论区分实现、配置、测试、快照和当前文档所能直接支持的事实；固定测试输入、模型文案、ID、路径、Token 和时间不会被写成生产默认值。
 - `verified` 表示 Wiki 的来源回读、映射或链接核验已完成，不表示 DeepSeek Harness 已构建、测试、发布或在线运行成功。
 - 公开副本用于阅读与引用。持续维护应在包含完整 DeepSeek Harness 源工作区的 `wiki/` 目录中完成，再导出到独立仓库。
-
-## 更新方式
-
-在 DeepSeek Harness 源工作区更新 Wiki 内容、来源清单和日志后，向一个空的 Git checkout 导出：
-
-```powershell
-node wiki/_ops/build-source-inventory.mjs
-node wiki/_ops/export-public-wiki.mjs --output <独立仓库目录>
-```
-
-导出工具会保留内部 Wiki 链接、改写源代码证据链接、排除个人 Obsidian 工作区布局，并复制根目录的 [MIT 许可证](LICENSE)。它拒绝覆盖已有内容，避免将导出误写入非空目录。
 
 ## 许可与归属
 
