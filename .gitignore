@@ -1,0 +1,7 @@
+# Obsidian 的个人窗口与标签布局不应在读者之间共享。
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# 操作系统生成的本地文件。
+.DS_Store
+Thumbs.db
